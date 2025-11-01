@@ -1,0 +1,192 @@
+/* --- PALETA DE COLORES HALLOWEEN (Se mantiene) --- */
+:root {
+    --color-dark-bg: #121212; 
+    --color-orange-glow: #ff6600; 
+    --color-purple-shadow: #4a004a; 
+    --color-text-light: #f0f0f0; 
+    --color-border: #333333; 
+    --color-card-bg: #212121; 
+}
+
+/* --- ESTILOS GENERALES Y MOBILE-FIRST --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Evita que los toques de luz de iOS cambien el color */
+    -webkit-tap-highlight-color: transparent; 
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Más legible para móvil */
+    background-color: var(--color-dark-bg); 
+    color: var(--color-text-light);
+    line-height: 1.5;
+    /* Alto de pantalla completo para sensación de aplicación */
+    min-height: 100vh; 
+    padding-bottom: 20px; /* Espacio al final del contenido */
+}
+
+/* --- ENCABEZADO (HEADER) - Barra de Navegación Fija --- */
+header {
+    background-color: var(--color-card-bg);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 15px 20px; /* Padding reducido */
+    position: sticky; /* Fija el encabezado arriba */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); 
+    border-bottom: 2px solid var(--color-orange-glow);
+}
+
+header h1 {
+    font-size: 1.5em; /* Tamaño ideal para móvil */
+    color: var(--color-orange-glow);
+    text-shadow: 0 0 5px var(--color-orange-glow);
+    margin: 0;
+}
+
+header p {
+    display: none; /* Ocultamos el subtítulo para ahorrar espacio móvil */
+}
+
+/* --- ESTRUCTURA PRINCIPAL (CONTAINER) --- */
+.container {
+    max-width: 100%; /* Ocupa todo el ancho disponible */
+    margin: 0 auto;
+    padding: 0 15px; /* Padding lateral ligero */
+    display: block; /* Desactivamos Flexbox para apilar */
+}
+
+/* --- SECCIÓN DE FORMULARIO - Tarjeta de Búsqueda --- */
+.form-section {
+    background-color: var(--color-card-bg);
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 0; /* Quitamos el radio para que se sienta como una sección completa */
+    border-bottom: 5px solid var(--color-purple-shadow);
+    box-shadow: none; /* Quitamos sombras pesadas */
+}
+
+.form-section h2 {
+    color: var(--color-orange-glow);
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+input[type="text"] {
+    padding: 12px; /* Mayor padding para que sea fácil de tocar */
+    border-radius: 5px;
+    border: 1px solid var(--color-border);
+    background-color: #3a3a3a;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 5px var(--color-orange-glow);
+}
+
+/* --- BOTÓN PRINCIPAL - Bloque de Acción Completo --- */
+.primary-btn {
+    width: 100%;
+    padding: 15px; /* Muy grande para fácil interacción táctil */
+    background-color: var(--color-orange-glow);
+    color: var(--color-dark-bg);
+    font-size: 1.1em;
+    font-weight: 700;
+    border-radius: 8px; /* Bordes más suaves */
+    margin-top: 20px;
+}
+.primary-btn:active {
+    /* Efecto de toque sutil */
+    transform: scale(0.98); 
+}
+
+/* --- SECCIÓN DEL TABLERO (GALERÍA) --- */
+.tablero-section {
+    margin-top: 30px;
+    padding: 0 15px;
+}
+
+.tablero-section h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.cover-grid {
+    /* En móvil, usamos menos columnas para mejor visualización */
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); 
+    gap: 10px; 
+    padding: 0;
+    background-color: transparent; 
+    box-shadow: none;
+}
+
+.cover-grid img {
+    height: 150px; /* Altura ajustada a las columnas */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4); 
+    /* Quitamos el hover de rotación, ya que no se usa en táctil */
+    transition: transform 0.2s ease-in-out;
+}
+
+.cover-grid img:active {
+    /* Efecto de toque al presionar una portada */
+    transform: scale(0.95);
+}
+
+/* --- ADAPTACIÓN A TABLET/ESCRITORIO (Media Query) --- */
+@media (min-width: 768px) {
+    .container {
+        /* Volvemos al diseño de dos columnas para pantallas grandes */
+        max-width: 900px;
+        display: flex;
+        gap: 30px; 
+        padding: 0 20px;
+    }
+
+    .form-section {
+        flex: 0 0 300px;
+        margin-top: 40px;
+        border-radius: 6px;
+        border-bottom: none;
+        box-shadow: 0 0 15px var(--color-purple-shadow);
+        height: fit-content; 
+    }
+
+    .tablero-section {
+        flex-grow: 1;
+        margin-top: 40px;
+        padding: 0;
+    }
+    
+    .cover-grid {
+        /* Volvemos a más columnas y más grandes */
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+        gap: 20px; 
+        padding: 10px;
+    }
+    .cover-grid img {
+        height: 220px;
+        /* Restauramos el efecto de hover para ratón */
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6); 
+    }
+    .cover-grid img:hover {
+         transform: rotate(1deg) scale(1.05);
+         box-shadow: 0 0 20px var(--color-orange-glow);
+         cursor: pointer;
+    }
+    .cover-grid img:active {
+         transform: scale(1.01);
+    }
+}

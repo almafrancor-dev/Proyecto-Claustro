@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Portadas de Libros - Open Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Buscador de Portadas 📖</h1>
+        <p>Encuentra y colecciona las portadas de tus libros favoritos usando Open Library.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2>Añadir un nuevo libro</h2>
+            <div class="input-group">
+                <label for="input-titulo">Título del Libro *</label>
+                <input type="text" id="input-titulo" placeholder="Ej: Cien años de soledad" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="input-autor">Autor</label>
+                <input type="text" id="input-autor" placeholder="Ej: Gabriel García Márquez">
+            </div>
+
+            <div class="input-group">
+                <label for="input-idioma">Código de Idioma</label>
+                <input type="text" id="input-idioma" placeholder="Ej: spa (Español), eng (Inglés)">
+            </div>
+
+            <button id="btn-agregar" class="primary-btn">Buscar y Añadir Portada</button>
+        </section>
+
+        <section class="tablero-section">
+            <h2>Mi Colección</h2>
+            <div id="tablero" class="cover-grid">
+                </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
